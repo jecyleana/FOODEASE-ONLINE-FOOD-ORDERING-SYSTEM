@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodEase - Online Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🍔 FoodEase</h2>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#cart">My Cart</a>
+        <a href="#reservation">Reservation</a>
+        <a href="project.html">About</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div>
+        <p class="tagline">DELICIOUS FOOD, EASY ORDERING</p>
+        <h1>Order Your Favorite Food Online!</h1>
+        <p>
+            Enjoy delicious meals and reserve your table
+            easily with FoodEase.
+        </p>
+        <a href="#menu" class="hero-btn">Order Now</a>
+    </div>
+</header>
+
+<main>
+
+    <section id="menu" class="section">
+        <h2>🍕 Our Food Menu</h2>
+        <p class="subtitle">Choose your favorite food.</p>
+
+        <input type="search" id="foodSearch"
+            placeholder="Search food..."
+            oninput="displayMenu()">
+
+        <div class="food-grid" id="foodList"></div>
+    </section>
+
+    <section id="cart" class="section">
+        <h2>🛒 My Shopping Cart</h2>
+
+        <div class="cart-box">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartList"></tbody>
+                </table>
+            </div>
+
+            <h3 id="total">Total: ₱0.00</h3>
+        </div>
+
+        <div class="form-box">
+            <h3>Place Your Order</h3>
+
+            <form id="orderForm">
+                <input type="text" id="customerName"
+                    placeholder="Customer Name" required>
+
+                <input type="tel" id="customerPhone"
+                    placeholder="Phone Number" required>
+
+                <textarea id="customerAddress"
+                    placeholder="Delivery Address" required></textarea>
+
+                <select id="payment" required>
+                    <option value="">Select Payment Method</option>
+                    <option>Cash on Delivery</option>
+                    <option>GCash (Demo)</option>
+                </select>
+
+                <button type="submit">Confirm Order</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="reservation" class="section">
+        <h2>🍽️ Table Reservation</h2>
+        <p class="subtitle">Reserve your table in advance.</p>
+
+        <div class="form-box">
+            <form id="reservationForm">
+
+                <input type="text" id="reserveName"
+                    placeholder="Full Name" required>
+
+                <input type="tel" id="reservePhone"
+                    placeholder="Phone Number" required>
+
+                <input type="number" id="guests"
+                    placeholder="Number of Guests"
+                    min="1" max="30" required>
+
+                <label for="reserveDate">Reservation Date</label>
+                <input type="date" id="reserveDate" required>
+
+                <label for="reserveTime">Reservation Time</label>
+                <input type="time" id="reserveTime" required>
+
+                <textarea id="specialRequest"
+                    placeholder="Special Requests (Optional)"></textarea>
+
+                <button type="submit">Book a Table</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>📋 My Orders</h2>
+        <div class="table-wrap cart-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orderList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>📅 My Reservations</h2>
+        <div class="table-wrap cart-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Guests</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="reservationList"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>🍔 FoodEase</h3>
+    <p>Online Food Ordering and Reservation System</p>
+    <p>© 2026 FoodEase. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
